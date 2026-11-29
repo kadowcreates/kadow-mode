@@ -73,6 +73,9 @@ title becomes the commit. Title it as a [Conventional Commit](https://www.conven
 `fix(debloat): ...` for a fix, `feat(platform-audit): ...` for new behavior, `feat!:` for a
 breaking change. release-please keeps a release pull request open with the next version and
 CHANGELOG; merging it bumps `.claude-plugin/plugin.json`, tags, and publishes the release.
+`main` is protected: every change, the release pull request included, needs a pull request
+with a passing `check`. release-please acts through the release GitHub App so its pull
+requests run `check` too.
 Never edit the version by hand. A skill that keeps its own `version` field (humanizer) bumps
 it in the same pull request and notes the change in its README.
 

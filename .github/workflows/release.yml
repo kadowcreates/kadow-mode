@@ -2,11 +2,18 @@ name: release
 on:
   push:
     branches: [main]
-permissions:
-  contents: write
-  pull-requests: write
+# release-please acts with the release App's token, not GITHUB_TOKEN: GitHub runs no workflows
+# on PRs that GITHUB_TOKEN opens, so release PRs would never get the required `check`.
+permissions: {}
 jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
