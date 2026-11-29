@@ -21,6 +21,7 @@ proof, or a named gap. It does not stop with "looks done."
 | [context-safe-compaction](skills/context-safe-compaction) | `CLAUDE.md` or a tool schema is over its inject limit, or a rule stopped being followed | A smaller prompt file with every rule kept, proven by probe and score scripts. |
 | [session-close](skills/session-close) | You are ending or merging agent sessions | A check that nothing lives only in the transcript: unpushed work, promises made in chat, records that disagree with what shipped. |
 | [memory-review](skills/memory-review) | "Review the memories", "memory staleness", the memory index is over budget | Every fact checked against the system it describes, a verdict per memory, merges one topic at a time with the owner's go, and a coverage check proving nothing live was lost. |
+| [rules-review](skills/rules-review) | "Review the rules", "rules audit", the rules file is over its inject cap | Every rule graded against one stated purpose, with its enforcer named or marked written; one home per rule; unsure verdicts asked one at a time; applied only on the owner's go, dependents checked first. |
 
 ### Writing and summaries
 
