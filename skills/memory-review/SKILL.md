@@ -59,6 +59,10 @@ Lenses that decide most cases:
   memory with five parts, not five memories.
 - **Is it recurring?** A failure that recurs gets a gate (a hook, a test); otherwise a fix and
   a regression test, and the memory labels itself guidance.
+- **A check with no harm behind it is a cost, not a safeguard.** A memory that has agents add a
+  check, gate, refusal or defensive step with no incident behind it, and that the owner did not
+  ask for, makes the system slower and harder to debug: drop it, or bound it to the harm it
+  names. A control the owner designed, or took from a standard they chose, needs no incident.
 - **Keep the why.** A merged memory keeps each incident's date and ID, and the owner's own
   words where they decided something.
 - **A thin memory is not junk on thinness alone**: it may be a deliberate test or a held
