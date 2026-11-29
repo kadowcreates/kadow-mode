@@ -61,6 +61,14 @@ Then a verdict, marked `sure` or `unsure`:
 
 ## 3. Lenses that decide most cases
 
+- **First principles, then best practice.** Derive each rule from the purpose and the
+  must-be-trues first, then check it against established practice (a named standard, a
+  widely used tool's documented way). Where one exists and fits, use its shape and names
+  rather than a home-grown one, and cite it. Where none exists, which is common at the edge
+  of what agent systems do, say so plainly: label the rule "no established practice; derived
+  from <must-be-true>", measure it like any other, and revisit it when a practice emerges. A
+  missing standard is never a reason to drop a rule, and a standard that does not fit is
+  never a reason to keep one.
 - **One home per rule.** Lower layers point; they never restate. A restated rule drifts.
 - **The code wins.** Where a rule and the code disagree, check the code, then fix the rule.
 - **Every rule names its enforcer or says it is guidance.** Audit by the enforcer being wired,
