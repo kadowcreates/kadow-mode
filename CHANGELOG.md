@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.2.0...kadow-mode-v1.3.0) (2026-11-30)
+
+
+### Features
+
+* **council:** six subagents for the most truthful answer and a combined best path ([#10](https://github.com/kadowcreates/kadow-mode/issues/10)) ([2a6f9d5](https://github.com/kadowcreates/kadow-mode/commit/2a6f9d5eb63718f564ff48bba525878cccb33587))
+* **refute:** disprove a claim before making it, with mutation testing and a fresh refuter ([#12](https://github.com/kadowcreates/kadow-mode/issues/12)) ([1f97b01](https://github.com/kadowcreates/kadow-mode/commit/1f97b01ee1334d5c2d4372902133938e5f96a345))
+* **technical-writing:** prose to ASD-STE100 sentences and the Google developer register ([#11](https://github.com/kadowcreates/kadow-mode/issues/11)) ([d6ad7a8](https://github.com/kadowcreates/kadow-mode/commit/d6ad7a8fb919e04178592f744858d5acde1aa9a5))
+
 ## [1.2.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.1.0...kadow-mode-v1.2.0) (2026-11-29)
 
 
