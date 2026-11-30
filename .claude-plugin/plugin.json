@@ -1,7 +1,7 @@
 {
   "name": "kadow-mode",
   "version": "1.3.0",
-  "description": "Agent skills that measure, then claim: debloat, platform-audit, context-safe-compaction, session-close, memory-review, rules-review, refute, council, technical-writing, humanizer, meeting-intelligence, content-intelligence.",
+  "description": "Agent skills that measure, then claim.",
   "author": {
     "name": "kadowcreates",
     "url": "https://github.com/kadowcreates"

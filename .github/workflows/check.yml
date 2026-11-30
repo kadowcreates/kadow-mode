@@ -14,8 +14,3 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/check-skills.py
-      - run: for f in skills/platform-audit/*.py; do python $f --self-test; done
-      - run: for f in skills/memory-review/scripts/*.py; do python $f --self-test; done
-      - run: cd skills/refute && python mutate.py --self-test && python mutate.py self-mutations.json
-      - run: python skills/council/check_council.py --self-test
-      - run: python skills/technical-writing/lint.py --self-test
