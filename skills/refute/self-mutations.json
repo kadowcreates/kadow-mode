@@ -1,0 +1,69 @@
+{
+  "suite": [
+    "python",
+    "mutate.py",
+    "--self-test"
+  ],
+  "mutations": [
+    {
+      "file": "mutate.py",
+      "label": "rule 2: text must occur once",
+      "find": "            if n != 1:",
+      "replace": "            if False:"
+    },
+    {
+      "file": "mutate.py",
+      "label": "rule 3: only caught_exit is a catch",
+      "find": "            elif mrc != 0:",
+      "replace": "            elif False:"
+    },
+    {
+      "file": "mutate.py",
+      "label": "rule 3: unparseable mutant refused",
+      "find": "                    compile(new, str(target), \"exec\")",
+      "replace": "                    pass"
+    },
+    {
+      "file": "mutate.py",
+      "label": "survivor counts",
+      "find": "                survived += 1",
+      "replace": "                pass"
+    },
+    {
+      "file": "mutate.py",
+      "label": "red baseline refused",
+      "find": "    if rc != 0:",
+      "replace": "    if False:"
+    },
+    {
+      "file": "mutate.py",
+      "label": "verdict from counts",
+      "find": "    return 1 if survived or bad else 0",
+      "replace": "    return 0"
+    },
+    {
+      "file": "mutate.py",
+      "label": "rule 4: citation exactly once",
+      "find": "    return f.read_text(encoding=\"utf-8\").count(m[\"case\"]) == 1",
+      "replace": "    return m[\"case\"] in f.read_text(encoding=\"utf-8\")"
+    },
+    {
+      "file": "mutate.py",
+      "label": "rule 4: citation not in the mutated file",
+      "find": " or f.resolve() == (root / m[\"file\"]).resolve():",
+      "replace": ":"
+    },
+    {
+      "file": "mutate.py",
+      "label": "rule 2: overlapping matches counted",
+      "find": "            n = len(re.findall(f\"(?={re.escape(m['find'])})\", src)) if m[\"find\"] else 0",
+      "replace": "            n = src.count(m[\"find\"])"
+    },
+    {
+      "file": "mutate.py",
+      "label": "caught_exit without 0",
+      "find": "    if not caught_exit or 0 in caught_exit:",
+      "replace": "    if False:"
+    }
+  ]
+}
