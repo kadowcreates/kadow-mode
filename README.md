@@ -29,6 +29,7 @@ proof, or a named gap. It does not stop with "looks done."
 
 | Skill | Use it when | What you get |
 |---|---|---|
+| [technical-writing](skills/technical-writing) | You write or revise a README, runbook, ADR, docs page or commit message | Prose to ASD-STE100 sentence rules and the Google developer style register, with a lint that measures both and a before-and-after diff that proves nothing load-bearing was lost. |
 | [humanizer](skills/humanizer) | A draft reads like AI wrote it | A rewrite in a natural voice that keeps every point, with a score and a short review. |
 | [meeting-intelligence](skills/meeting-intelligence) | You have a meeting transcript | A conservative summary of decisions, actions, owners and risks. |
 | [content-intelligence](skills/content-intelligence) | You have a talk, a training session or a recording | Structured insights and takeaways that keep the technical depth. |
@@ -69,7 +70,7 @@ To update, `git pull` and copy again.
 
 The skills are Markdown. A few ship helper scripts:
 
-- **debloat**, **context-safe-compaction**, **memory-review**, **refute**, **council**: Python 3.10 or later, standard library only.
+- **debloat**, **context-safe-compaction**, **memory-review**, **refute**, **council**, **technical-writing**: Python 3.10 or later, standard library only.
 - **platform-audit**: Python 3.11 or later, git, and Claude Code or Grok to run the auditor.
 
 ## Layout
