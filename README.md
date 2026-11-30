@@ -23,6 +23,7 @@ proof, or a named gap. It does not stop with "looks done."
 | [memory-review](skills/memory-review) | "Review the memories", "memory staleness", the memory index is over budget | Every fact checked against the system it describes, a verdict per memory, merges one topic at a time with the owner's go, and a coverage check proving nothing live was lost. |
 | [rules-review](skills/rules-review) | "Review the rules", "rules audit", the rules file is over its inject cap | Every rule graded against one stated purpose, with its enforcer named or marked written; one home per rule; unsure verdicts asked one at a time; applied only on the owner's go, dependents checked first. |
 | [refute](skills/refute) | "Prove it", "is this really done", before closing a ticket or PR, a green suite that seems too easy | The claim with its scope and what would refute it, each test made to fail for its own reason (mutation testing, with a script), and a fresh agent's REFUTED / HOLDS / NO VERDICT. |
+| [council](skills/council) | A judgement call worth more than one opinion: build X or not, which design, is this done | Six subagents: critic, optimist, analyst, skeptic and pragmatist argue independently; a synthesizer settles the truth from the files and combines one best path, naming every dispute and missing voice. |
 
 ### Writing and summaries
 
@@ -68,7 +69,7 @@ To update, `git pull` and copy again.
 
 The skills are Markdown. A few ship helper scripts:
 
-- **debloat**, **context-safe-compaction**, **memory-review**, **refute**: Python 3.10 or later, standard library only.
+- **debloat**, **context-safe-compaction**, **memory-review**, **refute**, **council**: Python 3.10 or later, standard library only.
 - **platform-audit**: Python 3.11 or later, git, and Claude Code or Grok to run the auditor.
 
 ## Layout
