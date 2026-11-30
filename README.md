@@ -16,23 +16,23 @@ proof, or a named gap. It does not stop with "looks done."
 
 | Skill | Use it when | What you get |
 |---|---|---|
-| [debloat](skills/debloat) | "Cut the SLOC", "find dead code", "simplify this codebase" | A measured reduction pass: same counter at both ends, a state-machine census, a comment pass proven comment-only, and a stop when only restructuring is left. |
-| [platform-audit](skills/platform-audit) | An audit of a system where AI agents send messages, spend money or ship code | A read-only, risk-based audit run to ISO 19011: risk register, tested controls, graded findings and a ranked fix list, with optional ISO/IEC 27001 and 42001 conformity. Validators check every output. |
 | [context-safe-compaction](skills/context-safe-compaction) | `CLAUDE.md` or a tool schema is over its inject limit, or a rule stopped being followed | A smaller prompt file with every rule kept, proven by probe and score scripts. |
-| [session-close](skills/session-close) | You are ending or merging agent sessions | A check that nothing lives only in the transcript: unpushed work, promises made in chat, records that disagree with what shipped. |
-| [memory-review](skills/memory-review) | "Review the memories", "memory staleness", the memory index is over budget | Every fact checked against the system it describes, a verdict per memory, merges one topic at a time with the owner's go, and a coverage check proving nothing live was lost. |
-| [rules-review](skills/rules-review) | "Review the rules", "rules audit", the rules file is over its inject cap | Every rule graded against one stated purpose, with its enforcer named or marked written; one home per rule; unsure verdicts asked one at a time; applied only on the owner's go, dependents checked first. |
-| [refute](skills/refute) | "Prove it", "is this really done", before closing a ticket or PR, a green suite that seems too easy | The claim with its scope and what would refute it, each test made to fail for its own reason (mutation testing, with a script), and a fresh agent's REFUTED / HOLDS / NO VERDICT. |
 | [council](skills/council) | A judgement call worth more than one opinion: build X or not, which design, is this done | Six subagents: critic, optimist, analyst, skeptic and pragmatist argue independently; a synthesizer settles the truth from the files and combines one best path, naming every dispute and missing voice. |
+| [debloat](skills/debloat) | "Cut the SLOC", "find dead code", "simplify this codebase" | A measured reduction pass: same counter at both ends, a state-machine census, a comment pass proven comment-only, and a stop when only restructuring is left. |
+| [memory-review](skills/memory-review) | "Review the memories", "memory staleness", the memory index is over budget | Every fact checked against the system it describes, a verdict per memory, merges one topic at a time with the owner's go, and a coverage check proving nothing live was lost. |
+| [platform-audit](skills/platform-audit) | An audit of a system where AI agents send messages, spend money or ship code | A read-only, risk-based audit run to ISO 19011: risk register, tested controls, graded findings and a ranked fix list, with optional ISO/IEC 27001 and 42001 conformity. Validators check every output. |
+| [refute](skills/refute) | "Prove it", "is this really done", before closing a ticket or PR, a green suite that seems too easy | The claim with its scope and what would refute it, each test made to fail for its own reason (mutation testing, with a script), and a fresh agent's REFUTED / HOLDS / NO VERDICT. |
+| [rules-review](skills/rules-review) | "Review the rules", "rules audit", the rules file is over its inject cap | Every rule graded against one stated purpose, with its enforcer named or marked written; one home per rule; unsure verdicts asked one at a time; applied only on the owner's go, dependents checked first. |
+| [session-close](skills/session-close) | You are ending or merging agent sessions | A check that nothing lives only in the transcript: unpushed work, promises made in chat, records that disagree with what shipped. |
 
 ### Writing and summaries
 
 | Skill | Use it when | What you get |
 |---|---|---|
-| [technical-writing](skills/technical-writing) | You write or revise a README, runbook, ADR, docs page or commit message | Prose to ASD-STE100 sentence rules and the Google developer style register, with a lint that measures both and a before-and-after diff that proves nothing load-bearing was lost. |
+| [content-intelligence](skills/content-intelligence) | You have a talk, a training session or a recording | Structured insights and takeaways that keep the technical depth. |
 | [humanizer](skills/humanizer) | A draft reads like AI wrote it | A rewrite in a natural voice that keeps every point, with a score and a short review. |
 | [meeting-intelligence](skills/meeting-intelligence) | You have a meeting transcript | A conservative summary of decisions, actions, owners and risks. |
-| [content-intelligence](skills/content-intelligence) | You have a talk, a training session or a recording | Structured insights and takeaways that keep the technical depth. |
+| [technical-writing](skills/technical-writing) | You write or revise a README, runbook, ADR, docs page or commit message | Prose to ASD-STE100 sentence rules and the Google developer style register, with a lint that measures both and a before-and-after diff that proves nothing load-bearing was lost. |
 
 ## Install
 
@@ -70,7 +70,7 @@ To update, `git pull` and copy again.
 
 The skills are Markdown. A few ship helper scripts:
 
-- **debloat**, **context-safe-compaction**, **memory-review**, **refute**, **council**, **technical-writing**: Python 3.10 or later, standard library only.
+- Every script: Python 3.10 or later, standard library only, unless listed below.
 - **platform-audit**: Python 3.11 or later, git, and Claude Code or Grok to run the auditor.
 
 ## Layout

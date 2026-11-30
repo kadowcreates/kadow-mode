@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Check every skill in skills/: frontmatter, README, line endings, and that scripts compile.
+"""Check every skill in skills/: frontmatter, README, line endings, scripts compile, and
+every self-test passes.
 
     python scripts/check-skills.py        # exit 1 and list problems, 0 when clean
+
+Self-tests are found, not listed: any skill script that mentions `--self-test` is run
+with it, and any `self-mutations.json` is run through refute's mutate.py. A new skill
+adds no line to CI or to this file, so two skill PRs never edit the same line.
 """
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -59,10 +66,31 @@ def check(skill: Path) -> list[str]:
     return errs
 
 
+def self_tests() -> tuple[int, list[str]]:
+    """(how many ran, problems). No bytecode, so the private-path scan never sees a .pyc."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    runs = [[f, "--self-test"] for f in sorted((ROOT / "skills").rglob("*.py"))
+            if "--self-test" in f.read_text(encoding="utf-8")]
+    runs += [[ROOT / "skills/refute/mutate.py", j]
+             for j in sorted((ROOT / "skills").rglob("self-mutations.json"))]
+    errs = []
+    for f, arg in runs:
+        r = subprocess.run([sys.executable, str(f), str(arg)], cwd=ROOT, env=env,
+                           capture_output=True, text=True)
+        if r.returncode:
+            tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or ["no output"]
+            errs.append(f"{f.relative_to(ROOT)} {Path(arg).name}: exit {r.returncode}: {tail[0]}")
+    return len(runs), errs
+
+
 def main() -> int:
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     errs = [e for s in skills for e in check(s)]
-    print("\n".join(errs) if errs else f"{len(skills)} skills clean")
+    if errs:   # a script that does not compile would only fail again below
+        print("\n".join(errs))
+        return 1
+    n, errs = self_tests()
+    print("\n".join(errs) if errs else f"{len(skills)} skills clean, {n} self-tests passed")
     return 1 if errs else 0
 
 

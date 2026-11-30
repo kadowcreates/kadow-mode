@@ -49,14 +49,14 @@ that should trigger it.
 
 - Python: 3.10 or later, standard library only, so a skill installs with a copy.
 - Node: 20 or later, no dependencies.
-- If a script has logic worth breaking, it has a test or a self-check next to it.
+- If a script has logic worth breaking, it has a test or a self-check next to it. A script
+  that takes `--self-test` is found and run by `scripts/check-skills.py`; add nothing to CI.
 - LF line endings only. `.gitattributes` enforces it.
 
 ## Before you open a pull request
 
 ```bash
-python scripts/check-skills.py              # frontmatter, line endings, scripts compile
-for f in skills/platform-audit/*.py; do python $f --self-test; done  # if you touched platform-audit
+python scripts/check-skills.py   # frontmatter, line endings, scripts compile, every self-test
 ```
 
 CI runs the same checks on every push and pull request.
