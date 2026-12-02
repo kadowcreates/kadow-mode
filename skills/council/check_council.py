@@ -9,6 +9,7 @@ A record is the file the run writes (SKILL.md, step 1 and step 3):
 
     QUESTION: <one line>
     BASELINE: <the main agent's own answer, written before any voice ran>
+    WORD_CAP: <optional; the voice cap the run asked for, default 400>
     --- CRITIC ---          (then OPTIMIST, ANALYST, SKEPTIC, PRAGMATIST)
     <report, or a single line "FAILED: <reason>">
     --- SYNTHESIS ---
@@ -20,15 +21,15 @@ from pathlib import Path
 
 VOICES = ["CRITIC", "OPTIMIST", "ANALYST", "SKEPTIC", "PRAGMATIST"]
 SECTIONS = ["truth", "best path", "given up", "what would change"]
-VOICE_WORDS = 450   # the conduct block says 400; 50 words of slack for headers and citations
-SYNTH_WORDS = 800
+WORD_CAP = 400      # the conduct block's default; a record's WORD_CAP line raises it
+SLACK = 50          # words of slack on a voice for headers and citations
 MIN_ANSWERED = 3    # below this the synthesizer must not run (SKILL.md, step 3)
 COUNT_KEYS = ["agreed", "disputed", "settled", "open", "single"]
 
 
 def parse(text: str) -> tuple[dict[str, str], dict[str, str]]:
     """(header fields, sections by name) from a record."""
-    fields = dict(re.findall(r"^(QUESTION|BASELINE):[ \t]*(.*)$", text, re.M))
+    fields = dict(re.findall(r"^(QUESTION|BASELINE|WORD_CAP):[ \t]*(.*)$", text, re.M))
     parts = re.split(r"^--- ([A-Z]+) ---[ \t]*$", text, flags=re.M)
     return fields, {parts[i]: parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
 
@@ -40,6 +41,11 @@ def check(text: str) -> tuple[list[str], list[str]]:
     for f in ("QUESTION", "BASELINE"):
         if not fields.get(f, "").strip():
             errs.append(f"no {f} line (the baseline is written before any voice runs)")
+    cap = fields.get("WORD_CAP", str(WORD_CAP)).strip()
+    if not cap.isdigit() or int(cap) < WORD_CAP:
+        errs.append(f"WORD_CAP '{cap}' is not a whole number of at least {WORD_CAP}")
+        cap = str(WORD_CAP)
+    voice_words, synth_words = int(cap) + SLACK, 2 * int(cap)
     answered, failed = [], []
     for v in VOICES:
         body = sec.get(v)
@@ -52,8 +58,8 @@ def check(text: str) -> tuple[list[str], list[str]]:
         else:
             answered.append(v)
             words = len(body.split())
-            if words > VOICE_WORDS:
-                errs.append(f"{v}: {words} words, over the {VOICE_WORDS} cap")
+            if words > voice_words:
+                errs.append(f"{v}: {words} words, over the {voice_words} cap")
     nums.append(f"voices answered {len(answered)}/{len(VOICES)}"
                 + (f", failed: {', '.join(failed)}" if failed else ""))
     synth = sec.get("SYNTHESIS")
@@ -70,8 +76,8 @@ def check(text: str) -> tuple[list[str], list[str]]:
     errs += [f"synthesis: no '{s}' section" for s in SECTIONS
              if not any(h.startswith(s) for h in heads)]
     words = len(synth.split())
-    if words > SYNTH_WORDS:
-        errs.append(f"synthesis: {words} words, over the {SYNTH_WORDS} cap")
+    if words > synth_words:
+        errs.append(f"synthesis: {words} words, over the {synth_words} cap")
     # A failed voice cited as a source is a fake edge: the synthesizer never had its text.
     for v in failed:
         for line in synth.splitlines():
@@ -93,8 +99,10 @@ def check(text: str) -> tuple[list[str], list[str]]:
     return errs, nums
 
 
-def _record(voices: dict[str, str], synth: str | None) -> str:
+def _record(voices: dict[str, str], synth: str | None, cap: int | None = None) -> str:
     out = ["QUESTION: should we ship X?", "BASELINE: yes, after one fix"]
+    if cap is not None:
+        out.append(f"WORD_CAP: {cap}")
     for v in VOICES:
         out += [f"--- {v} ---", voices.get(v, "a short report citing a/b.md")]
     if synth is not None:
@@ -116,7 +124,12 @@ def self_test() -> int:
         ("synthesis cites failed voice", _record({"CRITIC": "FAILED: overflow"}, GOOD_SYNTH), 1),
         ("synthesis under the floor", _record({v: "FAILED: x" for v in VOICES[:3]}, GOOD_SYNTH), 1),
         ("no synthesis under the floor is fine", _record({v: "FAILED: x" for v in VOICES[:3]}, None), 0),
-        ("voice over cap", _record({"ANALYST": "word " * (VOICE_WORDS + 1)}, GOOD_SYNTH), 1),
+        ("voice over cap", _record({"ANALYST": "word " * (WORD_CAP + SLACK + 1)}, GOOD_SYNTH), 1),
+        ("raised cap admits a longer voice", _record({"ANALYST": "word " * 600}, GOOD_SYNTH, 600), 0),
+        ("raised cap still binds", _record({"ANALYST": "word " * 700}, GOOD_SYNTH, 600), 1),
+        ("raised cap scales the synthesis", _record({}, GOOD_SYNTH.replace("add it.", "add it." + " w" * 1000), 600), 0),
+        ("synthesis over the default cap", _record({}, GOOD_SYNTH.replace("add it.", "add it." + " w" * 1000)), 1),
+        ("cap below the default is refused", _record({}, GOOD_SYNTH, 200), 1),
         ("section missing", _record({}, GOOD_SYNTH.replace("Given up", "Dropped")), 1),
         ("counts missing", _record({}, GOOD_SYNTH.split("\nCOUNTS")[0]), 1),
         ("failed voice named as failed is fine",

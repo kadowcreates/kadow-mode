@@ -44,7 +44,12 @@ REQUIRED_READS (absolute paths; read these before any opinion):
 CONTEXT: <for an idea, its raw text and what already exists nearby;
           for a design choice, both options stated concretely>
 RECORD: <path of the record file, outside PROJECT_ROOT>
+WORD_CAP: <optional; words per voice report, 400 when omitted>
 ```
+
+Raise WORD_CAP when the question spans many items: at 400 words, a voice judging 26
+items has about 15 words for each. The synthesizer's cap is twice WORD_CAP. Never lower
+it below 400.
 
 Keep records in one folder that lasts, not a temp folder: baseline against result only
 means something across many runs. A record quotes the files it judged, so keep it out of
@@ -55,6 +60,7 @@ Then create the record file with two lines, **before any voice runs**:
 ```
 QUESTION: <the question>
 BASELINE: <your own answer in one or two sentences, as you would give it alone>
+WORD_CAP: <only when the block raised it>
 ```
 
 The baseline is how the council earns its cost. Comparing it with the result shows
@@ -155,7 +161,8 @@ Run the check before you report anything, with the path of this skill's folder:
 python <this skill's folder>/check_council.py <RECORD>
 ```
 
-It confirms every voice answered or is marked failed, each report fits its cap, the
+It confirms every voice answered or is marked failed, each report fits its cap (the
+record's WORD_CAP plus 50 words of slack, 400 when it has none), the
 synthesis has its four sections and its COUNTS line, and it cites no voice that failed.
 It prints the numbers for the report. **It checks the record's form, not its truth:** a
 well-formed record of confident nonsense passes. Exit 1: fix what it names (re-run a voice, or ask
@@ -202,6 +209,7 @@ step, and a one-way door still needs the owner's go.
   learn how the decision turned out, add a line `OUTCOME: <what happened>` to the record;
   only outcomes across many records can test the council's claim.
 - **Caps are asked for, not enforced.** In the first measured run 4 of 6 agents went over
-  their word cap with the cap in their task. The check catches it; re-run the voice or
-  ask for a shorter report.
+  their word cap with the cap in their task. In a later run on 26 open items, all 6 did:
+  the input, not the voices, set the length. Set WORD_CAP for wide questions. The check
+  catches a report over its cap; re-run the voice or ask for a shorter report.
 - **Cost is six agent runs.** Keep REQUIRED_READS short; each voice caps its report.
