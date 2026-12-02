@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.3.0...kadow-mode-v1.4.0) (2026-12-02)
+
+
+### Features
+
+* **council:** WORD_CAP sets the voice cap for wide questions ([#15](https://github.com/kadowcreates/kadow-mode/issues/15)) ([c8aecaf](https://github.com/kadowcreates/kadow-mode/commit/c8aecaf9837e8ef71d1e1c2e442f0cea152df5ff))
+
 ## [1.3.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.2.0...kadow-mode-v1.3.0) (2026-11-30)
 
 
