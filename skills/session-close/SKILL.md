@@ -12,14 +12,24 @@ and the trees it touched; read, don't recall.
 
 ## 1. Inventory
 
-List what this session touched: repos and worktrees, branches, ledger records (created
-or updated), ADRs, artifacts, memories, background jobs, browser tabs, scratch files.
-Search the transcript for tool calls; don't reconstruct from memory.
+Run the inventory first and paste its output into the report:
+
+    python inventory.py <this session's transcript .jsonl>
+
+It reads the transcript and measures each tree now: every repo the session worked in with
+branch, ahead/behind, uncommitted files and stashes; hosts reached over ssh; background
+jobs with no completion notice; future-work sentences from your replies. Close reports
+that listed state from memory or a compaction summary named a version four days stale and
+claimed work nobody re-read; one that checked a single repo said nothing was left while
+worktrees in another remained.
+
+Then add what it cannot see: ledger records, ADRs, artifacts, memories, browser tabs,
+and the trees on each ssh host it lists.
 
 ## 2. Nothing unbacked
 
-For each repo and worktree touched: `git status -sb`, ahead count, stashes, branches
-named for this session. Push what is yours. Remove a worktree only when it is clean and
+For each repo the inventory marks **UNBACKED**, and each tree on an ssh host it lists:
+status, ahead count, stashes, branches named for this session. Push what is yours. Remove a worktree only when it is clean and
 has nothing ahead of main. Stop background jobs you started. Close browser tabs you
 opened. Anything another session owns is reported, not touched.
 
@@ -59,7 +69,9 @@ The things nobody asked about:
 Open with the session id. Keep it short and grouped:
 - **Closable: yes / no** (and what blocks it).
 - **Fixed or recorded now:** each gap and where it went (record id, commit).
-- **Checked clean:** what you looked at and found nothing, in one line each.
+- **Checked clean:** what you looked at and found nothing, in one line each, each citing
+  the inventory line or a command run in this turn. A state claim with no check in this
+  turn is not checked.
 - **Waiting on the owner:** decisions and buttons only they can press.
 - **Handoff:** any check another session must run, and the record that holds its Plan.
 
