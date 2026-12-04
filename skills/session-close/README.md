@@ -6,7 +6,9 @@ handoff file.
 
 The skill works through the session's own transcript and the repos it touched:
 
-1. **Inventory:** repos, branches, records, artifacts, background jobs.
+1. **Inventory:** `inventory.py` reads the transcript and measures every repo it touched,
+   ssh hosts, unfinished background jobs and future-work sentences; records and artifacts
+   by hand.
 2. **Nothing unbacked:** push your own work; remove only clean worktrees.
 3. **Promises:** every "I'll check" or "after deploy" is either done or recorded.
 4. **Records match reality:** each record touched is re-read against what shipped.
