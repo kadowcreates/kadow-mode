@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.4.0...kadow-mode-v1.5.0) (2026-12-04)
+
+
+### Features
+
+* **session-close:** inventory.py measures what the session touched ([ff56dd5](https://github.com/kadowcreates/kadow-mode/commit/ff56dd5c4a0aa46cbfff9c721a299b268eeacca6))
+* **session-close:** inventory.py measures what the session touched ([#17](https://github.com/kadowcreates/kadow-mode/issues/17)) ([ff56dd5](https://github.com/kadowcreates/kadow-mode/commit/ff56dd5c4a0aa46cbfff9c721a299b268eeacca6))
+
 ## [1.4.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.3.0...kadow-mode-v1.4.0) (2026-12-02)
 
 
