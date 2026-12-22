@@ -1,6 +1,6 @@
 ---
 name: design-staircase
-description: "Raise a product's design toward a professional reference look as a staircase the owner can walk: a viewable design book that starts from the product exactly as it ships today, adds researched changes one step at a time, each with its reason, source and cost, each switchable, until the owner picks what to keep; then build the approved steps into the product and its design rules. Three modes: extend the live design (default), an alternate related direction beside it, or climb toward a reference site the owner likes. Use when the owner wants to see a design standard or UI in a page like a brand-standards site, asks for a '$10k', 'industry-leading' or 'professional' look, says 'stair-step the design', 'first principles redesign', or wants to compare design options before they ship."
+description: "Raise a product's design toward a professional reference look as a staircase the owner can walk: a design book as one self-contained HTML file that starts from the product exactly as it ships today, adds researched changes one step at a time, each with its reason, source and cost, each switchable, until the owner picks what to keep; then build the approved steps into the product and its design rules. Three modes: extend the live design (default), an alternate related direction beside it, or climb toward a reference site the owner likes. Use when the owner wants to see a design standard or UI in a page like a brand-standards site, asks for a '$10k', 'industry-leading' or 'professional' look, says 'stair-step the design', 'first principles redesign', or wants to compare design options before they ship."
 ---
 
 # Design staircase
@@ -57,9 +57,19 @@ Ask once, with Extend as the recommendation, unless the request already names on
 
 ## 2. Build the book (first pass)
 
-One page, in the style of a published brand-standards site:
+One page, in the style of a published brand-standards site.
 
-- The real product running live inside it, with a control to switch steps.
+**The book is a plain HTML file: HTML, CSS and JavaScript, self-contained, opened by
+double-click in any browser.** No build step to view it, no CDN or network fetch, no
+framework runtime, no tool tied to one model or provider. Fonts and images are inlined or
+sit beside it. Any agent on any harness can make it, and the owner can open, share or host
+it anywhere. If the harness can also publish pages, publishing a copy is optional; the
+file stays the source.
+
+- The real product running live inside it (its built output in an `iframe`, or its own
+  stylesheet over representative markup), with a control to switch steps. Switches are
+  plain JavaScript toggling classes or `data-` attributes on the root, so each change is
+  one CSS block.
 - Tokens (color, type, spacing, depth), components and the rules they follow.
 - A short list of the weaknesses you see, each tied to a step that addresses it.
 - Sample data that stresses the layout: long lists, late dates, long names, many apps.
@@ -107,14 +117,15 @@ When the owner asks "would X be better?":
 
 ## 5. Check every pass by looking
 
-After each change, render it and look: light, dark, every theme the product ships (high
+After each change, render it and look, with whatever the harness has (browser automation,
+a headless browser taking screenshots); if it has none, say so and ask the owner to look: light, dark, every theme the product ships (high
 contrast, colorful), phone and wide, and the stress data. Look at the screens the change
 did not target too; a fix in one place breaks the title row in another. Run the product's
 tests on the copy; a failure caused by the stress data is explained, not ignored.
 
 Report each pass with what changed, the departures (what you did more, less or
-differently than asked), and what you did not check. If you did not open the published
-page itself, say so.
+differently than asked), what you did not check, and the file's path. If you published a
+copy and did not open it, say so.
 
 ## 6. Read the owner's approval narrowly
 
