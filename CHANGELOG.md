@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.5.0...kadow-mode-v1.6.0) (2026-12-22)
+
+
+### Features
+
+* **design-staircase:** raise a design in steps the owner can see and stop at ([#20](https://github.com/kadowcreates/kadow-mode/issues/20)) ([05c7746](https://github.com/kadowcreates/kadow-mode/commit/05c77468e02ede3b49bebb465fc097f4386560be))
+
+
+### Bug Fixes
+
+* **design-staircase:** the design book is a plain HTML file, for any model or provider ([#22](https://github.com/kadowcreates/kadow-mode/issues/22)) ([14f2c8c](https://github.com/kadowcreates/kadow-mode/commit/14f2c8c4a8e3d52d22e0677445572be76fc42a8e))
+
 ## [1.5.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.4.0...kadow-mode-v1.5.0) (2026-12-07)
 
 
