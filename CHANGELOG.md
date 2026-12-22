@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.6.0...kadow-mode-v1.7.0) (2026-12-22)
+
+
+### Features
+
+* **project-charter:** write a project vision and core promises, ready to paste ([#23](https://github.com/kadowcreates/kadow-mode/issues/23)) ([c2df5e2](https://github.com/kadowcreates/kadow-mode/commit/c2df5e21e6de0617f75751aaa965c8dcbfd28813))
+
 ## [1.6.0](https://github.com/kadowcreates/kadow-mode/compare/kadow-mode-v1.5.0...kadow-mode-v1.6.0) (2026-12-22)
 
 
