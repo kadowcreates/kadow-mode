@@ -2,7 +2,9 @@
 
 Raises a product's design toward a professional reference look, in steps the owner can see
 and stop at. The agent builds one page, a design book in the style of a published
-brand-standards site, with the real product running inside it. Step 0 is the product as it
+brand-standards site, with the real product running inside it. The book is a plain,
+self-contained HTML file (HTML, CSS and JavaScript) that opens by double-click, so the skill
+works with any model, provider or harness. Step 0 is the product as it
 ships today. Each later step adds a few researched changes, each with its reason, its source
 and its cost, and each one can be switched off. The owner walks the steps, asks questions,
 and picks what to keep. Only then does the agent build the approved steps into the product
